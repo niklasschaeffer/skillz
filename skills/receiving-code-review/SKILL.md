@@ -2,14 +2,13 @@
 name: receiving-code-review
 description: Processes and addresses code review comments from claude[bot] (and other automated reviewers) on GitHub Pull Requests using gh-cli. Only fetches latest, non-outdated comments and verifies code alignment before acting. Use this skill when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation.
 license: MIT
-compatibility: opencode
+compatibility: oh-my-pi, opencode
 metadata:
   category: workflow
   author: AI Assistant
   bots:
     default:
       - chronova-agent[bot]
-      - opencode-agent[bot]
       - claude[bot]
 ---
 
