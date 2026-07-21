@@ -2,13 +2,14 @@
 name: receiving-code-review
 description: Processes and addresses code review comments from claude[bot] (and other automated reviewers) on GitHub Pull Requests using gh-cli. Only fetches latest, non-outdated comments and verifies code alignment before acting. Use this skill when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation.
 license: MIT
-compatibility: oh-my-pi, opencode
+compatibility: opencode
 metadata:
   category: workflow
   author: AI Assistant
   bots:
     default:
-      - chronova-agent[bot]
+      - <your-org>-agent[bot]
+      - opencode-agent[bot]
       - claude[bot]
 ---
 
@@ -22,7 +23,7 @@ The skill targets specific GitHub bot logins for review fetching. By default, it
 - `claude[bot]` — Anthropic's Claude Code GitHub integration
 - `github-actions[bot]` — GitHub Actions automated reviews
 - `copilot-pull-request-reviewer[bot]` — GitHub Copilot PR reviews
-- `chronova-agent[bot]` - Chronova Agent PR reviews
+- `<your-org>-agent[bot]` — your organization's custom agent PR reviews
 - Any custom bot login your organization uses
 
 The primary bot is the **first** entry in the list. When the instructions say "the bot", they mean the primary bot unless otherwise specified.
