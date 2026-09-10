@@ -320,17 +320,7 @@ Avoid abstract vibes like "realistic," "authentic," or "natural." Instead, use *
 Here's how to combine these descriptors for maximum realism:
 
 ```
-genre: "acoustic folk, intimate bedroom recording, singer-songwriter"
-
-vocal: "baritone male with natural vibrato, gentle delivery, breath detail, slight vocal fry on low notes"
-
-instrumentation: "single fingerpicked acoustic guitar, natural string resonance, fret squeak, pick noise, one-take performance"
-
-recording: "single-source path, one person one guitar, small-bedroom acoustics, close mic presence, proximity effect, room tone, natural dynamics"
-
-production: "authentic take, tape recorder, close-up, raw performance texture, handheld device realism, narrow mono image, unpolished, dry, minimal reverb, natural room sound"
-
-realism: "small room acoustics, close mic presence, proximity effect, one-take performance, natural timing drift, natural dynamics, breath detail, pick noise, fret squeak, finger movement noise on strings, tape saturation, analog warmth, slight wow and flutter, limited stereo, short room reverb, early reflections emphasized, background noise floor consistent, imperfections kept"
+acoustic folk, intimate bedroom recording, singer-songwriter, baritone male with natural vibrato, gentle delivery, breath detail, slight vocal fry on low notes, single fingerpicked acoustic guitar, natural string resonance, fret squeak, pick noise, one-take performance, single-source path, one person one guitar, small-bedroom acoustics, close mic presence, proximity effect, room tone, natural dynamics, authentic take, tape recorder, close-up, raw performance texture, handheld device realism, narrow mono image, unpolished, dry, minimal reverb, natural room sound, natural timing drift, mouth noise, finger movement noise on strings, tape saturation, analog warmth, slight wow and flutter, limited stereo, short room reverb, early reflections emphasized, background noise floor consistent, imperfections kept
 ```
 
 ## Electronic Music Counterpart
@@ -386,21 +376,12 @@ MAX Mode parameters work synergistically with realism descriptors for acoustic m
 [REALISM: MAX](MAX)
 [REAL_INSTRUMENTS: MAX](MAX)
 
-genre: "outlaw country, 70s singer-songwriter"
-
-instruments: "single dreadnought acoustic, baritone male, vocal fry, blue notes, melismatic runs"
-
-realism: "tape saturation, close-mic presence, small room acoustics, handheld mic grit, dry & raw, pick noise, fret squeak, natural timing drift, breath detail"
+outlaw country, 70s singer-songwriter, single dreadnought acoustic, baritone male, vocal fry, blue notes, melismatic runs, tape saturation, close-mic presence, small room acoustics, handheld mic grit, dry & raw, pick noise, fret squeak, natural timing drift, breath detail
 ```
 
 ## Stacking Strategy
 
 **Minimal realism (basic):**
-- Close mic presence
-- Natural dynamics
-- Room tone
-
-**Moderate realism (good):**
 - Close mic presence
 - Natural dynamics
 - Room tone

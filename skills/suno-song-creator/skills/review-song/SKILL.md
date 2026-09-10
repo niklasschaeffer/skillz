@@ -31,7 +31,7 @@ When you have a saved prompt.md file:
 
 The skill will:
 1. Read the file automatically
-2. Extract prompt sections and lyrics
+2. Extract the styles list and lyrics
 3. Launch quality-reviewer sub-agent
 4. Present structured feedback
 
@@ -44,20 +44,21 @@ When pasting prompt + lyrics directly:
 ```
 
 The skill will:
-1. Prompt you to paste your structured prompt
+1. Prompt you to paste your styles list (single comma-separated line)
 2. Prompt you to paste your lyrics
-3. Extract genre/mood context
+3. Extract genre/mood context from the list (leading tags = genre, trailing adjectives = mood)
 4. Launch quality-reviewer sub-agent
 5. Present structured feedback
 
 ## What Gets Evaluated
 
-### Prompt Quality (Structured Sections)
+### Prompt Quality (Styles List)
 
 **Structure:**
-- Proper colon-and-quotes format
-- No blank lines between sections
-- Required sections present (genre, vocal, instrumentation, production, mood)
+- ONE comma-separated styles list (no labels, no colons, no quotes)
+- Within the 1000-character limit
+- Positional order followed: genre tags first → vocal → instrumentation → production → mood last
+- 8-15 tags is the sweet spot; the FIRST tag (most specific genre) carries the most weight
 
 **Specificity:**
 - Concrete descriptors vs. vague abstractions
@@ -176,16 +177,14 @@ OPTIONAL (nice-to-have):
 
 ## How It Works
 
-### Internal Process
-
 1. **Extract Content:**
-   - If file path provided: Read file, parse YAML frontmatter, extract prompt sections and lyrics
+   - If file path provided: Read file, parse YAML frontmatter, extract the styles list and lyrics
    - If direct text: Prompt user to paste content
 
-2. **Identify Context:**
-   - Extract genre from prompt
-   - Extract mood from prompt
-   - Extract vocal style from prompt
+2. **Identify Context (parse the list positionally):**
+   - Genre = leading tags of the styles list
+   - Mood = trailing mood adjectives of the styles list
+   - Vocal style = vocal descriptors after the genre tags
 
 2.5. **Ask Genre-Specific Refinement Questions (NEW):**
 
@@ -320,9 +319,9 @@ Agent: Review complete! Found 2 suggested improvements and 1 optional refinement
 ```bash
 User: /review-song
 
-Agent: Please paste your structured prompt (genre, vocal, instrumentation, production, mood):
+Agent: Please paste your styles list (single comma-separated line):
 
-User: [Pastes prompt text]
+User: [Pastes styles list]
 
 Agent: Please paste your lyrics:
 

@@ -4,31 +4,26 @@ This example demonstrates professional prompting for rock and alternative music,
 
 ## Model Selection
 
-**Recommended:** v4.5 (reliable for heavier genres)
-**Alternative:** v5 (if you want cleaner vocals, but watch for pop drift)
+**Recommended:** v6 (strong adherence to counter pop gravity, top audio quality — Pro/Premier)
+**Alternative:** v6-mini (free-tier option; a reliable workhorse, though vocals are less pristine than v6)
 
 ## Parameters
 
-**MAX Mode:** OPTIONAL (helps with organic drums and guitar, but not essential)
-**Weirdness:** 40-50% (balanced creativity with genre adherence)
-**Style Influence:** 70-80% (strong adherence to counter pop gravity)
-**Vocal Gender:** Male
+**MAX Mode:** OPTIONAL (an on/off consistency switch, not a quality boost — helps with organic drums and guitar, but not essential)
+**Variety:** 0/lowest (retain full manual control over the styles list)
+**Weirdness:** 40-50% (balanced creativity with genre adherence; defaults to 50% in v6)
+**Style Influence:** 70-80% (strong adherence to counter pop gravity; defaults to 50% in v6)
 **Exclude Styles:** Pop, Electronic, Hip Hop, Polished Pop Production, Clean Pop Vocals
 
-## Prompt Style (Structured Format)
+## Prompt Style (Single Styles List)
 
-**Character count: 968 characters** ✓
+**Character count: 997 characters** ✓ (verified via count-prompt.py)
 
 ```
-genre: "alternative rock, post-grunge, 90s aesthetic, raw energy, introspective yet anthemic, Pacific Northwest grunge, melodic sensibility, guitar-driven, emotional depth"
-vocal: "male baritone, gritty texture, emotional intensity, intimate verses to powerful choruses, slight rasp, vocal fry on low notes, raw delivery, grunge-era vulnerability, Seattle scene power, emotional rawness"
-instrumentation: "electric guitar, power chords, melodic lead lines, tube amp overdrive, natural distortion, driving kick-snare rhythm, acoustic drums, live recording, bass locked with kick, thick power chord progression, expressive bends and sustain, sparse atmospheric elements"
-production: "live recording quality, studio clarity, raw energy, natural room sound for drums, tube amp saturation, moderate reverb on vocals, authentic rock mixing, guitars loud, punchy drums, warm bass, analog warmth"
-recording: "full band playing together, natural dynamics, live performance, room tone, ambient bleed, minimal overdubs, authentic take, energy over perfection"
-mood: "introspective yet anthemic, dark atmosphere, hopeful moments, raw emotional honesty, 90s alternative angst, vulnerability and strength, melancholic power, cathartic release"
+alternative rock, post-grunge, 90s aesthetic, raw energy, introspective yet anthemic, Pacific Northwest grunge, melodic sensibility, guitar-driven, emotional depth, male baritone, gritty texture, emotional intensity, intimate verses to powerful choruses, slight rasp, vocal fry on low notes, raw delivery, grunge-era vulnerability, Seattle scene power, emotional rawness, electric guitar, power chords, melodic lead lines, tube amp overdrive, natural distortion, driving kick-snare rhythm, acoustic drums, bass locked with kick, thick power chord progression, expressive bends and sustain, sparse atmospheric elements, studio clarity, natural room sound for drums, moderate reverb on vocals, authentic rock mixing, guitars loud, punchy drums, warm bass, analog warmth, full band playing together, natural dynamics, room tone, ambient bleed, minimal overdubs, authentic take, energy over perfection, dark atmosphere, hopeful moments, vulnerability and strength, melancholic power, cathartic release
 ```
 
-**Note:** NO blank lines between sections! Copy exactly as shown above.
+**Note:** One comma-separated list: genre tags first, then vocal, instrumentation, production, recording detail, and mood last — order carries the signal, and the FIRST tag carries the most weight. No labels, no quotes, no colons. Copy exactly as shown above.
 
 ## Lyrics with Meta Tags
 
@@ -101,7 +96,7 @@ Breaking down these walls
 2. **High style influence** - 70-80% forces adherence despite rock's pop associations
 3. **Scene/era descriptors** - Pacific Northwest grunge, Seattle scene, 90s alternative rock
 4. **90s aesthetic specified** - Temporal anchor escapes modern pop-rock sound
-5. **Raw production emphasized** - "Without excessive polish" counteracts pop production
+5. **Raw production emphasized** - Raw/live descriptors counteract pop production; they sit high in the list where tags carry the most weight
 6. **Full band arrangement** - Emphasizes organic, live performance over produced tracks
 7. **Attitude descriptors** - "Raw energy, introspective, angst" define rock character
 8. **Guitar-driven emphasis** - Makes guitar the hero, not pop hooks
@@ -162,7 +157,7 @@ This ensures consistent, authentic alternative rock vocals.
 Rock requires balancing rawness with clarity:
 
 ```
-production: "live recording quality with studio clarity"
+live recording quality with studio clarity
 ```
 
 This tells Suno: Raw energy + professional sound, not lo-fi garage OR sterile pop.
@@ -217,54 +212,28 @@ When properly executed, this prompt should produce:
 ### For Heavier Sound (Moving Toward Metal)
 
 ```
-genre: "alternative metal, heavy rock, aggressive energy, Seattle grunge heaviness with metal intensity"
-
-vocal: "powerful male vocals with aggressive delivery, occasional screaming, intense emotion"
-
-instrumentation: "downtuned guitars with heavy distortion, double-kick drum patterns, thick bass presence"
-
+alternative metal, heavy rock, aggressive energy, Seattle grunge heaviness with metal intensity, powerful male vocals with aggressive delivery, occasional screaming, intense emotion, downtuned guitars with heavy distortion, double-kick drum patterns, thick bass presence
 Exclude Styles: Pop, Soft Rock, Clean Production, Melodic Pop
 ```
 
 ### For Softer, More Melodic Alternative
 
 ```
-genre: "melodic alternative rock, British art rock sensibility with atmospheric layering, experimental yet accessible"
-
-vocal: "clear male vocals with emotional vulnerability, occasional falsetto, restrained power"
-
-instrumentation: "clean guitars with chorus effect, atmospheric layers, subtle electronic textures allowed"
-
-production: "polished but organic, clear mixing, spacious reverb"
-
+melodic alternative rock, British art rock sensibility with atmospheric layering, experimental yet accessible, clear male vocals with emotional vulnerability, occasional falsetto, restrained power, clean guitars with chorus effect, atmospheric layers, subtle electronic textures allowed, polished but organic, clear mixing, spacious reverb
 Exclude Styles: Pop (still important!), Heavy Metal, Aggressive Rock
 ```
 
 ### For Punk-Influenced Sound
 
 ```
-genre: "punk rock, post-punk energy, raw DIY aesthetic, fast and aggressive"
-
-vocal: "shouted vocals, raw and untrained quality, urgent delivery, anti-establishment attitude"
-
-instrumentation: "simple power chord progressions, fast tempo, driving eighth notes, minimal production"
-
-production: "garage recording quality, rough mix, fast and loud, three-minute intensity"
-
+punk rock, post-punk energy, raw DIY aesthetic, fast and aggressive, shouted vocals, raw and untrained quality, urgent delivery, anti-establishment attitude, simple power chord progressions, fast tempo, driving eighth notes, garage recording quality, rough mix, fast and loud, three-minute intensity
 Exclude Styles: Pop, Polished Production, Complex Arrangements
 ```
 
 ### For Indie Rock (Less Heavy)
 
 ```
-genre: "indie rock with jangly guitars, 2000s New York indie aesthetic, post-punk revival energy"
-
-vocal: "casual male delivery, conversational phrasing, restrained intensity"
-
-instrumentation: "jangly clean guitars with light overdrive, locked bass and drums groove, keyboard accents"
-
-production: "lo-fi indie recording quality, narrow stereo, dry mix, garage band aesthetic"
-
+indie rock with jangly guitars, 2000s New York indie aesthetic, post-punk revival energy, casual male delivery, conversational phrasing, restrained intensity, jangly clean guitars with light overdrive, locked bass and drums groove, keyboard accents, lo-fi indie recording quality, narrow stereo, dry mix, garage band aesthetic
 Exclude Styles: Pop, Arena Rock, Polished Production
 ```
 
@@ -274,21 +243,21 @@ Exclude Styles: Pop, Arena Rock, Polished Production
 
 For specific tones:
 ```
-instrumentation: "Marshall amp stack character with vintage tubes, not scooped mids, presence in upper-mids, thick low-end from power chords, controlled feedback on sustained notes"
+Marshall amp stack character with vintage tubes, not scooped mids, presence in upper-mids, thick low-end from power chords, controlled feedback on sustained notes
 ```
 
 ### Drum Sound Control
 
 For authentic rock drums:
 ```
-instrumentation: "acoustic drums with natural resonance, overhead mics capturing cymbals, close-miked kick and snare, room mics for ambient bleed, no samples or triggers, human timing variations"
+acoustic drums with natural resonance, overhead mics capturing cymbals, close-miked kick and snare, room mics for ambient bleed, no samples or triggers, human timing variations
 ```
 
 ### Vocal Grit Control
 
 For texture:
 ```
-vocal: "vocal cord distortion on powerful sections, breath support showing on belted notes, slight vocal break showing strain, emotional rawness prioritized over technical perfection"
+vocal cord distortion on powerful sections, breath support showing on belted notes, slight vocal break showing strain, emotional rawness prioritized over technical perfection
 ```
 
 ### Managing Pop Escape

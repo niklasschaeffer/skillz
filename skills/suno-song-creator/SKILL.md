@@ -1,7 +1,7 @@
 ---
 name: suno-song-creator
-description: This skill should be used when the user asks to "create a Suno prompt", "write a Suno song", "generate music with Suno", "help me with Suno", "make a song prompt", "create lyrics for Suno", "build a music prompt", or mentions Suno AI music generation. Provides comprehensive guidance for creating professional Suno prompts using advanced prompting strategies, structured formatting within 1000 character limit (NO blank lines between sections), parameter optimization, genre-specific techniques, interactive questioning with efficient project name collection, automated artist/song research via sub-agent (web fetching + pattern extraction), automatic file export to organized project directories, AI-slop avoidance for authentic human-centered lyrics, copyright-safe style descriptions that avoid artist/album/song names, character counting utilities for accurate verification, and optional independent quality review via sub-agent for professional assessment.
-version: 1.1.0
+description: This skill should be used when the user asks to "create a Suno prompt", "write a Suno song", "generate music with Suno", "help me with Suno", "make a song prompt", "create lyrics for Suno", "build a music prompt", or mentions Suno AI music generation. Provides comprehensive guidance for creating professional Suno prompts using advanced prompting strategies, a single comma-separated styles list within 1000 character limit, parameter optimization, genre-specific techniques, interactive questioning with efficient project name collection, automated artist/song research via sub-agent (web fetching + pattern extraction), automatic file export to organized project directories, AI-slop avoidance for authentic human-centered lyrics, copyright-safe style descriptions that avoid artist/album/song names, character counting utilities for accurate verification, and optional independent quality review via sub-agent for professional assessment.
+version: 1.2.0
 ---
 
 # Suno Song Creator
@@ -127,7 +127,7 @@ Options:
    - Research Limitations (transparently notes missing data)
 
 5. **Use research findings to inform subsequent steps:**
-   - **Step 3 (Build Prompt):** Genre, vocal, instrumentation, production from research recommendations
+  - **Step 3 (Build Prompt):** Assemble the comma-separated styles list from research recommendations (genre tags first, then vocal, instrumentation, production, mood last)
    - **Step 5 (Write Lyrics):** Syllable patterns, rhyme schemes, metaphor approach from analysis
    - **Step 4 (Parameters):** Model selection based on researched style
 
@@ -221,19 +221,13 @@ Songs Analyzed: 3 total (Motion Sickness, Kyoto, Scott Street)
 
 ## Recommendations for Suno Prompt
 
-Genre: "indie folk, 2020s bedroom pop, Phoebe Bridgers x Julien Baker sensibility"
-Vocal: "soft female alto, whisper-to-belt range, confessional delivery, vulnerable yet defiant, slight breathiness"
+Styles List: indie folk, 2020s bedroom pop, intimate singer-songwriter, soft female alto, whisper-to-belt range, confessional delivery, vulnerable yet defiant, slight breathiness, lo-fi warmth, close-mic intimacy, fingerpicked acoustic guitar, minimal percussion
 Lyrical Guidance: 8-10 syllables verses, 6-9 chorus, loose ABCB rhyme, one central metaphor
-Production: "lo-fi warmth, close-mic intimacy, fingerpicked acoustic guitar, minimal percussion"
 ```
 
 **Step 3 - Main agent uses research to build prompt:**
 ```
-genre: "indie folk, 2020s bedroom pop, Phoebe Bridgers x Julien Baker sensibility, intimate singer-songwriter"
-vocal: "soft female alto, whisper-to-belt range, confessional delivery, vulnerable yet defiant, slight breathiness, conversational phrasing"
-instrumentation: "fingerpicked acoustic guitar, subtle upright bass, sparse piano, minimal brushed percussion"
-production: "lo-fi warmth, close-mic intimacy, bedroom aesthetic, natural dynamics, tape saturation"
-mood: "melancholic, vulnerable, bittersweet, confessional, quiet defiance"
+indie folk, 2020s bedroom pop, intimate singer-songwriter, soft female alto, whisper-to-belt range, confessional delivery, vulnerable yet defiant, slight breathiness, conversational phrasing, fingerpicked acoustic guitar, subtle upright bass, sparse piano, minimal brushed percussion, lo-fi warmth, close-mic intimacy, bedroom aesthetic, natural dynamics, tape saturation, melancholic, vulnerable, bittersweet, quiet defiance
 ```
 
 **Step 4 - Create original lyrics using researched patterns:**
@@ -280,9 +274,9 @@ Research their style using available web tools:
 Question: "Which model should we use for your [genre] song?"
 Header: "Model"
 Options:
-- "v5 - Cleanest audio, best vocals" (Recommended for acoustic/pop/vocals-first)
-- "v4.5 - Reliable workhorse" (Best for heavy genres, consistent results)
-- "v4.5+ - Creative experimentation" (More surprises, less predictable)
+- "v6 - Most powerful and reliable" (Flagship for acoustic/pop/vocals-first, professional releases)
+- "v6-wild - Experimental, creative surprises" (Genre fusion, happy accidents)
+- "v6-mini - Free workhorse (former v4.5)" (Reliable budget tier, drafts, heavy genres)
 ```
 
 ### Step 2: Select Model and Parameters
@@ -291,14 +285,15 @@ Choose the model based on genre and quality needs (use AskUserQuestion if user i
 
 | Model | Best For | Key Strength | Limitation |
 |-------|----------|--------------|------------|
-| **v5** | Acoustic, pop, singer-songwriter, vocals-first | Cleanest audio, most natural vocals | Adds unwanted intro vocals, less adventurous |
-| **v4.5** | Heavy genres, long-form, consistent results | Reliable workhorse, solid quality | May mangle lyrics unpredictably |
-| **v4.5+** | Creative projects, pleasant surprises | More creative, interesting results | Unstable, adds random elements |
-| **v4** | Intentional chaos, experimentation | Unpredictable, sometimes brilliant | Outdated, less prompt adherence |
+| **v6** | Flagship for everything; acoustic, pop, vocals-first, professional releases | Most powerful and reliable generation; top audio quality, excellent prompt adherence | Very polished — can sound too clean for raw/lo-fi/punk |
+| **v6-wild** | Experimental work, genre fusion, creative surprises | Most adventurous; happy accidents | Unpredictable; adds unrequested elements |
+| **v6-mini** | Free/budget tier; drafts, heavy genres, long-form | Reliable workhorse (former v4.5), consistent results | May mangle lyrics; less pristine vocals than v6 |
+
+**Access:** v6-mini is free for everyone; v6 and v6-wild require a Pro or Premier plan. All three support up to 8-minute generations.
 
 **Parameter guidelines:**
 
-**MAX Mode** (use for acoustic/folk/country, skip for electronic):
+**MAX Mode** (v6: an on/off switch for consistency on longer songs, covers, and voices — not a raw quality boost):
 ```
 [Is_MAX_MODE: MAX](MAX)
 [QUALITY: MAX](MAX)
@@ -306,60 +301,72 @@ Choose the model based on genre and quality needs (use AskUserQuestion if user i
 [REAL_INSTRUMENTS: MAX](MAX)
 ```
 
-**Weirdness** (0-100%):
+**Weirdness** (0-100%; v6 default 50%):
 - 0-30%: Safe, predictable (commercial pop, covers)
 - 40-60%: Balanced creativity with control
 - 70-100%: Experimental territory
 
-**Style Influence** (0-100%):
+**Style Influence** (0-100%; v6 default 50%):
 - High (70-90%): For vague tags like "Pop" or "Rock"
 - Moderate (40-60%): For specific tags like "Progressive Djent Metal with 7/8 time"
 - Low (20-40%): For experimental work seeking surprises
 
-### Step 3: Build the Structured Prompt
+**Variety** (v6; default Normal):
+- Set to 0/lowest to retain full manual control over the styles list
 
-Use the **colon-and-quotes format** for maximum clarity:
+### Step 3: Build the Styles List
+
+Use the **single comma-separated styles list** for maximum clarity:
 
 ```
-genre: "indie folk rock, 2020s bedroom pop aesthetic, confessional singer-songwriter style"
-vocal: "soft female alto, intimate whisper-to-belt, gentle vibrato, slight nasal quality"
-instrumentation: "fingerpicked acoustic guitar, warm upright bass, sparse piano, light ambient pads"
-production: "lo-fi intimacy, tape warmth, close-miked vocals, narrow stereo, natural room reverb"
-mood: "melancholic, nostalgic, late-night introspection"
+indie folk rock, 2020s bedroom pop, confessional singer-songwriter, soft female alto, intimate whisper-to-belt, gentle vibrato, slight nasal quality, fingerpicked acoustic guitar, warm upright bass, sparse piano, light ambient pads, lo-fi intimacy, tape warmth, close-miked vocals, narrow stereo, natural room reverb, melancholic, nostalgic, late-night introspection
 ```
 
 **🚨 CRITICAL: 1000 Character Limit**
 
-**Suno prompts have a STRICT 1000 character maximum INCLUDING all spaces, quotes, and punctuation (excluding lyrics and meta tags)**
+**The styles list has a STRICT 1000 character maximum INCLUDING all spaces and punctuation (excluding lyrics and meta tags)**
 
-**CRITICAL FORMATTING RULE: NO BLANK LINES between sections!** The sections must be concatenated together with only line breaks, no empty lines.
+**CRITICAL FORMAT RULE: The styles list is ONE line.** Comma-separated entries only — no labels, no quotes, no colons, no line breaks inside it.
 
-The structured prompt (genre, vocal, instrumentation, production, mood sections combined) MUST NOT exceed 1000 characters total when counted exactly.
+The styles list MUST NOT exceed 1000 characters total when counted exactly.
 
-**Character budget guidelines:**
-- **Genre:** ~150-200 characters
-- **Vocal:** ~150-200 characters
-- **Instrumentation:** ~200-250 characters
-- **Production:** ~200-250 characters
-- **Mood:** ~100-150 characters
-- **Total:** ~800-1000 characters (stay under 1000!)
+**List order carries the signal (labels are gone):**
+1. Genre tags FIRST
+2. Vocal descriptors
+3. Instrumentation
+4. Production
+5. Mood LAST
+
+**Tag-count sweet spot:** 8-15 tags works best; more than ~20 dilutes the signal.
+**First tag carries the most weight** — lead with your most specific genre tag.
+**Match the list's mood terms to the lyrics' emotional tone.**
+
+**Length guidance:** Aim for 300-800 characters in the styles list (hard limit: 1000).
+
+**🚨 CRITICAL: Musical tags only — never describe the song's topic:**
+Every entry must be a musical descriptor: actual genre/subgenre names, mood/energy adjectives, vocal/instrument/production terms. The list must NOT contain narrative or thematic content — no story concepts, character references, plot elements, setting descriptions, or anything describing what the song is ABOUT. Theme and story belong in the LYRICS (meta tags, imagery, titles), not the styles field.
+```
+❌ WRONG (narrative/thematic — describes the song's story):
+epic Viking war chant, trickster god saga, walking between worlds, half-god half-giant
+
+✅ CORRECT (musical descriptors only):
+nordic folk metal, dark synthwave, war drums, chant-like male vocals, mythic and defiant
+```
 
 **How to stay within limit:**
 
-✅ **NO BLANK LINES - Most critical rule:**
+✅ **Use list order, not labels — most critical rule:**
 ```
-❌ WRONG (adds extra characters):
-genre: "dream pop"
-
-vocal: "soft female"
-
-❌ This format wastes characters on blank lines!
-
-✅ CORRECT (compact):
+❌ WRONG (obsolete labeled/quoted format):
 genre: "dream pop"
 vocal: "soft female"
 
-✅ No blank lines between sections!
+❌ Labels and quotes are no longer valid!
+
+✅ CORRECT (plain comma list):
+dream pop, soft female
+
+✅ Genre tags first, then vocal, instrumentation, production, mood last!
 ```
 
 ✅ **Be concise and specific:**
@@ -380,28 +387,24 @@ vocal: "soft female"
 - Cut low-impact adjectives if over limit
 
 ✅ **ALWAYS verify character count before finalizing:**
-Count characters in the complete prompt (all 5 sections with NO blank lines between them). If over 1000, trim systematically:
-1. Remove least essential mood descriptors first
+Count characters in the styles list with the counting utility. If over 1000, trim systematically:
+1. Remove least essential mood terms first (they sit at the end of the list)
 2. Condense production details next
-3. Streamline instrumentation last
-4. Keep genre and vocal focused but brief
+3. Streamline instrumentation
+4. Keep genre and vocal terms focused but brief
 
-**Example within limit (746 characters - VERIFIED):**
+**Example within limit (602 characters - VERIFIED with count-prompt.py):**
 ```
-genre: "dream pop, 2020s bedroom pop, ethereal soundscapes with lush synth textures and ambient pads, modern indie pop sensibilities"
-vocal: "soft female soprano, breathy delivery, whisper-to-belt range, airy phrasing, gentle vibrato on held notes, close-miked intimacy"
-instrumentation: "layered synth pads with slow attack, arpeggiated patterns, subtle warm bass, soft electronic percussion, minimal kick"
-production: "wide stereo image, spacious reverb with long decay, atmospheric processing, clean high-end, reverb-drenched vocals in mix"
-mood: "dreamy, floating, introspective, nostalgic, bittersweet, late-night contemplation, weightless, serene melancholy"
+dream pop, 2020s bedroom pop, ethereal soundscapes, lush synth textures, ambient pads, modern indie pop sensibilities, soft female soprano, breathy delivery, whisper-to-belt range, airy phrasing, gentle vibrato on held notes, close-miked intimacy, layered synth pads with slow attack, arpeggiated patterns, subtle warm bass, soft electronic percussion, minimal kick, wide stereo image, spacious reverb with long decay, atmospheric processing, clean high-end, reverb-drenched vocals in mix, dreamy, floating, introspective, nostalgic, bittersweet, late-night contemplation, weightless, serene melancholy
 ```
 
-**Note:** No blank lines between sections! Copy exactly as shown above.
+**Note:** One single line, comma-separated. Copy exactly as shown above.
 
 **⚠️ Copyright and Content Restrictions**
 
 **CRITICAL: Suno will REJECT prompts containing copyrighted references**
 
-Avoid these in all prompt sections (genre, vocal, instrumentation, production, mood):
+Avoid these anywhere in the styles list:
 - ❌ Artist names (Phoebe Bridgers, Taylor Swift, Radiohead)
 - ❌ Band names (Foo Fighters, Pearl Jam, The Beatles)
 - ❌ Producer names (Rick Rubin, Max Martin, Quincy Jones)
@@ -461,15 +464,15 @@ Avoid these in all prompt sections (genre, vocal, instrumentation, production, m
 
 **For vocal personas, use characteristics not names:**
 ```
-❌ vocal: "Thom Yorke falsetto"
-✅ vocal: "high male falsetto with vulnerable tremolo, British alternative rock delivery, ethereal quality"
+❌ "Thom Yorke falsetto"
+✅ "high male falsetto with vulnerable tremolo, British alternative rock delivery, ethereal quality"
 
-❌ vocal: "sounds like Beyoncé"
-✅ vocal: "powerful female vocals with R&B runs, contemporary pop-soul delivery, commanding presence"
+❌ "sounds like Beyoncé"
+✅ "powerful female vocals with R&B runs, contemporary pop-soul delivery, commanding presence"
 ```
 
 **Self-check before generation:**
-- [ ] No artist, band, or producer names anywhere in prompt
+- [ ] No artist, band, or producer names anywhere in the styles list
 - [ ] No album or song titles referenced
 - [ ] Style captured through genre + era + characteristics
 - [ ] Vocal persona described by qualities, not comparisons to named singers
@@ -477,15 +480,15 @@ Avoid these in all prompt sections (genre, vocal, instrumentation, production, m
 
 **Critical formatting rules:**
 
-1. **NO BLANK LINES between genre/vocal/instrumentation/production/mood sections**
-   - Each section on its own line, no empty lines between them
+1. **The styles list is ONE comma-separated line**
+   - Genre tags first, then vocal, instrumentation, production, mood last — order carries the signal since labels are gone
 
 2. **Use commas to save characters**
    - ❌ Wastes chars: `acoustic guitar with male vocals and emotional delivery and reverb`
    - ✅ Efficient: `acoustic guitar, male vocals, emotional delivery, reverb`
 
-3. **No periods needed at end of sections**
-   - Line breaks separate sections naturally
+3. **No periods needed in the styles list**
+   - Commas separate entries naturally
    - Periods waste characters without adding value
 
 4. **Keep descriptions metadata-like, not poetic**
@@ -548,7 +551,7 @@ Lyrics here
 - Always put something in the lyrics box (never leave empty)
 - Add divider at top of lyrics box: `///*****///`
 - Keep Prompt Style metadata-like, not poetic
-- Avoid quotes unless inside structured fields
+- Avoid quotes entirely in the styles list (quotes are reserved for lyric content only)
 
 **Lyric writing best practices:**
 
@@ -722,7 +725,7 @@ When user says "Yes" to quality review:
 1. Main agent **automatically** passes prompt + lyrics to quality-reviewer
 2. **No manual input required** from user
 3. Seamless integration - already have all needed data:
-   - Structured prompt (genre through mood sections) from Steps 3-4
+   - Styles list (single comma-separated line) from Steps 3-4
    - Complete lyrics with meta tags from Step 5
    - Context (genre, mood, vocal style) from Step 1
 4. Launch quality-reviewer via Task tool with subagent_type "quality-reviewer"
@@ -898,22 +901,20 @@ Located in `skills/suno-song-creator/utils/`:
 ```bash
 # Use Bash tool to run the counting utility with your prompt text:
 cd ${CLAUDE_PLUGIN_ROOT}/utils
-python count-prompt.py 'genre: "..."
-vocal: "..."
-mood: "..."'
+python count-prompt.py 'your single-line comma-separated styles list here'
 ```
 
 **IMPORTANT:**
 1. **LLMs cannot accurately count characters** - MUST use Bash tool with counting utility to verify
-2. Count only includes structured prompt sections (genre, vocal, instrumentation, production, mood, etc.)
+2. Count includes ONLY the styles list (the single comma-separated line)
 3. Does NOT include lyrics, lyric meta tags, or MAX Mode parameters
-4. **Prompt has NO blank lines** between sections
-5. **Include verified character count** in saved file (e.g., "Character count: 746/1000 ✓ (Verified with count-prompt.py)")
+4. **The styles list is ONE line** — no labels, no quotes, no blank lines inside it
+5. **Include verified character count** in saved file (e.g., "Character count: 602/1000 ✓ (Verified with count-prompt.py)")
 6. Use Bash tool to navigate to utils directory and run the script before finalizing prompt
 
 **When to save:**
 - Automatically after completing all workflow steps (Steps 1-6)
-- Saves complete prompt: configuration, structured prompt, lyrics, research notes
+- Saves complete prompt: configuration, styles list, lyrics, research notes
 - For sequential songs in same session, reuses project context
 
 **Save workflow:**
@@ -1000,22 +1001,21 @@ AskUserQuestion:
 title: "Song Title Here"
 project: "Project Name"
 created: "2025-12-31T13:55:00Z"
-model: "v5"
-genre: "indie folk rock, bedroom pop"
-mood: "melancholic, nostalgic"
+model: "v6"
+styles: indie folk rock, bedroom pop, melancholic, nostalgic
 ---
 
 # Song Title Here
 
 **Project:** Project Name
 **Created:** December 31, 2025
-**Model:** v5
+**Model:** v6
 
 ## Prompt Configuration
 
 ### Model and Parameters
 
-**Model:** v5 (cleanest audio, most natural vocals)
+**Model:** v6 (flagship, most powerful and reliable)
 
 **Parameters:**
 - MAX Mode: YES
@@ -1024,9 +1024,9 @@ mood: "melancholic, nostalgic"
 - Vocal Gender: Female
 - Exclude Styles: Pop, Electronic, Modern Production
 
-### Structured Prompt
+### Styles List
 
-[Complete prompt sections with all configuration]
+[Complete single-line comma-separated styles list]
 
 ## Lyrics
 
@@ -1206,7 +1206,7 @@ Create consistent personas with four layers:
 
 **Example complete persona:**
 ```
-vocal: "Female contralto, androgynous, cold delivery, monotone phrasing, sharp enunciation, emotionally numb, sinister undertone, reminiscent of Grimes with HEALTH-like dark atmosphere"
+Female contralto, androgynous, cold delivery, monotone phrasing, sharp enunciation, emotionally numb, sinister undertone, reminiscent of Grimes with HEALTH-like dark atmosphere
 ```
 
 ## Quick Reference: Weak vs Strong Tags
@@ -1287,13 +1287,13 @@ After creating prompts with this skill, they are automatically saved to:
 
 1. **Understand** - Use AskUserQuestion to gather genre, mood, vocal, constraints
 2. **Research (AUTOMATED)** - When artist/song mentioned, automatically launch song-researcher sub-agent for automated pattern analysis from Genius, HookTheory, Spotify; receive structured research report with syllable patterns, rhyme schemes, metaphor usage, production notes, and actionable recommendations
-3. **Select** - Choose model (v5 for acoustic, v4.5 for heavy) and parameters; use AskUserQuestion for guidance
-4. **Build** - Structure prompt with colon-and-quotes format, NO blank lines between sections, incorporating research findings
+3. **Select** - Choose model (v6 flagship, v6-wild experimental, v6-mini free workhorse) and parameters; use AskUserQuestion for guidance
+4. **Build** - Compose a single comma-separated styles list (genre tags first, then vocal, instrumentation, production, mood last), incorporating research findings
 5. **Configure** - Set vocal gender, exclusions, START_ON if needed
 6. **Write** - Create original lyrics informed by research patterns, with meta tags and proper structure
 7. **Apply** - Use genre-specific strategies (realism for acoustic, synthesis for electronic)
 8. **Quality Review (OPTIONAL)** - Launch quality-reviewer sub-agent for independent professional assessment of prompt and lyrics against production standards (AI-slop, clichés, poor quality lines, rhyme, style-fit, gender-pronoun consistency, general taste); user decides whether to apply improvements; supports unlimited iterative refinement
-9. **Verify** - Use `count-prompt.py` or `count-prompt.js` to verify character count (must be under 1000), ensure no blank lines
+9. **Verify** - Use `count-prompt.py` or `count-prompt.js` to verify character count (must be under 1000), verify the single-line styles list
 10. **Save** - Export complete prompt with verified character count to organized project directory structure
 
 **🚨 CRITICAL:** Always use the character counting utilities in `utils/` before claiming a character count. LLMs cannot accurately count characters.

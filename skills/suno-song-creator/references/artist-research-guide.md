@@ -75,9 +75,9 @@ Understanding existing music helps create better prompts by:
 - Study genre trends - Discover characteristic choices
 
 **Translating to Suno prompts:**
-- "I-V-vi-IV progression" → `genre: "pop-influenced, classic progression"`
-- Complex jazz chords → `genre: "jazz harmony, extended chords"`
-- Modal progressions → `genre: "Dorian mode, modal harmony"`
+- "I-V-vi-IV progression" → `pop-influenced, classic progression`
+- Complex jazz chords → `jazz harmony, extended chords`
+- Modal progressions → `Dorian mode, modal harmony`
 
 ### Spotify - Genre and Artist Context
 
@@ -167,15 +167,9 @@ Search artist profile
 **Step 4: Synthesize into Suno Descriptors**
 
 ```
-genre: "indie folk, 2020s bedroom pop, intimate singer-songwriter, Phoebe Bridgers x Julien Baker sensibility"
+indie folk, 2020s bedroom pop, intimate singer-songwriter, Phoebe Bridgers x Julien Baker sensibility, soft female alto, conversational delivery, vulnerable yet defiant, whisper-to-belt range, gentle vibrato, confessional tone, fingerpicked acoustic guitar with suspended chords, sparse piano, minimal bass, atmospheric pads in background, lo-fi intimacy, bedroom recording aesthetic, close-miked vocals, narrow stereo, tape warmth, unpolished authenticity
 
-vocal: "soft female alto, conversational delivery, vulnerable yet defiant, whisper-to-belt range, gentle vibrato, confessional tone"
-
-instrumentation: "fingerpicked acoustic guitar with suspended chords, sparse piano, minimal bass, atmospheric pads in background"
-
-production: "lo-fi intimacy, bedroom recording aesthetic, close-miked vocals, narrow stereo, tape warmth, unpolished authenticity"
-
-lyric guidance: "4-line verses with 8-10 syllables, conversational and specific, one central metaphor explored deeply, loose rhyme scheme, vulnerable to defiant emotional arc"
+Lyric guidance: 4-line verses with 8-10 syllables, conversational and specific, one central metaphor explored deeply, loose rhyme scheme, vulnerable to defiant emotional arc
 ```
 
 ### Example 2: User Wants "Dark Electronic Like Perturbator"
@@ -214,13 +208,8 @@ Similar artists: Carpenter Brut, Dance with the Dead, GosT
 **Step 4: Synthesize into Suno Descriptors**
 
 ```
-genre: "darksynth, cyberpunk aesthetic, aggressive synthwave, Perturbator x Carpenter Brut energy, 1980s film soundtrack influence with modern production"
+darksynth, cyberpunk aesthetic, aggressive synthwave, Perturbator x Carpenter Brut energy, 1980s film soundtrack influence with modern production, analog-style synthesizers with FM and wavetable bass, complex modulation avoiding generic saws, arpeggiated sequences, driving electronic drums, dystopian sound design, dark and cinematic atmosphere, wide stereo image, modern mastering with punchy dynamics, aggressive compression, wall of sound construction, dark cyberpunk narrative, dystopian and futuristic, aggressive yet controlled, cinematic intensity
 
-instrumentation: "analog-style synthesizers with FM and wavetable bass, complex modulation avoiding generic saws, arpeggiated sequences, driving electronic drums, dystopian sound design"
-
-production: "dark and cinematic atmosphere, wide stereo image, modern mastering with punchy dynamics, aggressive compression, wall of sound construction"
-
-mood: "dark cyberpunk narrative, dystopian and futuristic, aggressive yet controlled, cinematic intensity"
 ```
 
 ### Example 3: User Wants "90s Alternative Rock Vibe"
@@ -228,6 +217,7 @@ mood: "dark cyberpunk narrative, dystopian and futuristic, aggressive yet contro
 **Step 1: Define "90s Alternative"**
 
 Ask user for specific artist references using AskUserQuestion:
+
 - Nirvana/grunge style?
 - Radiohead/experimental?
 - Foo Fighters/post-grunge?
@@ -254,14 +244,7 @@ Ask user for specific artist references using AskUserQuestion:
 
 **Step 3: Synthesize**
 
-```
-genre: "90s alternative rock, post-grunge energy, Foo Fighters x Queens of the Stone Age power, guitar-driven anthems"
-
-vocal: "male baritone, raw emotional delivery, intimate verses to powerful choruses, slight rasp, Dave Grohl-influenced intensity"
-
-instrumentation: "power chord-driven electric guitars, tube amp overdrive, driving kick-snare rhythm, locked bass and drums, anthemic leads"
-
-production: "90s alternative aesthetic, raw energy with studio clarity, loud-quiet-loud dynamics, natural room sound"
+90s alternative rock, post-grunge energy, Foo Fighters x Queens of the Stone Age power, guitar-driven anthems, male baritone, raw emotional delivery, intimate verses to powerful choruses, slight rasp, Dave Grohl-influenced intensity, power chord-driven electric guitars, tube amp overdrive, driving kick-snare rhythm, locked bass and drums, anthemic leads, 90s alternative aesthetic, raw energy with studio clarity, loud-quiet-loud dynamics, natural room sound
 ```
 
 ## Pattern Analysis Techniques

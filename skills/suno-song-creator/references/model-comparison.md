@@ -2,149 +2,34 @@
 
 Each Suno model has its own personality, strengths, and quirks. Choosing the right model for your project is as important as writing a good prompt. This reference provides detailed guidance for model selection.
 
+> **Current lineup:** Suno's model generation is the **v6 family** — **v6**, **v6-wild**, and **v6-mini**.
+
 ## Model Comparison Table
 
 | Model | Release | First Gen Length | Strengths | Weaknesses | Best For |
 |-------|---------|------------------|-----------|------------|----------|
-| v3.5 | Summer 2024 | ~4 minutes | Decent structure | Outdated vocals, poor clarity | Legacy projects only |
-| v4 | November 2024 | ~4 minutes | Extend/Cover/Personas introduced | Poor prompt adherence | Intentional chaos, experimentation |
-| v4.5 | May 2025 | Up to 8 minutes | Excellent prompt following, reliable | Slightly muffled soft genres, lyric mangling | Workhorse for most projects |
-| v4.5+ | July 2025 | Up to 8 minutes | Add Vocals/Instrumentals tools, creative | Unstable, random elements | Creative projects with surprises |
-| **v5** | September 2025 | Up to 8+ min (Studio) | **Cleanest audio**, natural vocals, tone shifts | Less aggressive, adds intro vocals | Acoustic, pop, vocals-first |
+| **v6** | 2026 | Up to 8+ min (Studio) | Most powerful and reliable generation; cleanest audio, natural vocals, excellent prompt adherence | Very polished — can sound too clean for raw/lo-fi/punk | Flagship for everything; acoustic, pop, vocals-first, professional releases |
+| **v6-wild** | 2026 | Up to 8 minutes | Most adventurous; happy accidents, genre fusion | Unpredictable; adds unrequested elements | Experimental work, genre fusion, creative surprises |
+| **v6-mini** | 2026 | Up to 8 minutes | Reliable workhorse, consistent results | May mangle lyrics; less pristine vocals than v6 | Free tier (all users); drafts, heavy genres, long-form |
+
+> **Previous generation (retired):** v5 → use **v6** (its flagship role moves here); v4.5 → **v6-mini** (free workhorse); v4.5+ → **v6-wild** (creative middle ground); v4 → **v6-wild** (wild card); v3.5 → retired, legacy-only.
+
+> **Access:** **v6-mini is the free model for everyone**; v6 and v6-wild require Pro/Premier. All three support up to 8-minute generations.
 
 ## Model Personalities Detailed
 
-### v3.5 (Summer 2024)
+### v6 (2026)
 
-**Status:** Mostly obsolete
-
-**Characteristics:**
-- Outdated vocal quality
-- Limited clarity compared to newer models
-- Decent structural understanding
-- Shorter generation length (~4 minutes)
-
-**When to use:**
-- Legacy project continuation (matching older tracks)
-- Historical comparison
-- Generally not recommended for new projects
-
-**When to avoid:**
-- Any project requiring professional quality
-- Modern production standards
-- Clear, natural vocals
-
-### v4 (November 2024)
-
-**Status:** The old wild card
+**Status:** The perfectionist flagship
 
 **Characteristics:**
-- Unpredictable and rough around the edges
-- Poor prompt adherence (often ignores instructions)
-- Introduced Extend, Cover, and Personas features
-- Can produce genuinely interesting "happy accidents"
-- Chaotic creativity when it works
-
-**Personality:** The rebellious artist who sometimes creates brilliance through defiance
-
-**When to use:**
-- Deliberately seeking unpredictability
-- Want weird, experimental results
-- Exploring creative accidents
-- Testing ideas that might benefit from chaos
-- Nostalgic workflows
-
-**When to avoid:**
-- Commercial work requiring consistency
-- Projects with specific requirements
-- Client work or deadlines
-- Need reliable results
-
-**Pro tip:** Generate many versions in parallel. Some will be unusable garbage, but occasionally you'll get something genuinely special that couldn't be created with more controlled models.
-
-### v4.5 (May 2025)
-
-**Status:** The reliable workhorse
-
-**Characteristics:**
-- Excellent prompt following and adherence
-- Consistent, predictable results
-- Solid audio quality across genres
-- Smart genre mash-ups when requested
-- Can mangle lyrics unpredictably (requires batch generation)
-- Up to 8 minutes generation length
-
-**Personality:** The professional session musician who delivers what you asked for
-
-**When to use:**
-- Commercial projects requiring consistency
-- Heavy genres (metal, rock, intense electronic)
-- Long-form compositions
-- Testing ideas quickly
-- When you need reliable results
-- Default choice for most projects
-
-**When to avoid:**
-- When you need absolutely pristine vocals (consider v5)
-- Extremely soft, delicate genres (slight muffling)
-- When you want creative surprises
-
-**Pro tip:** Generate 3-5 versions in parallel. Some will have lyrical hiccups, but you'll usually get a few that nail exactly what you wanted.
-
-**Strengths by genre:**
-- **Heavy genres:** Excellent (metal, hard rock, aggressive electronic)
-- **Long compositions:** Excellent (8-minute capability)
-- **Electronic:** Very good (reliable synthesis)
-- **Rock/alternative:** Very good (good energy)
-- **Pop:** Good (solid but v5 may be better)
-- **Acoustic:** Good (but v5 superior for vocals)
-
-### v4.5+ (July 2025)
-
-**Status:** The creative middle ground
-
-**Characteristics:**
-- More creative and interpretive than v4.5
-- Introduced Add Vocals and Add Instrumentals features
-- Unstable but in an interesting way
-- Prone to adding random elements not requested
-- Professional tools for layering human and AI elements
-- Sometimes produces the most interesting results in batch
-
-**Personality:** The inspired improviser who sometimes goes off-script brilliantly
-
-**When to use:**
-- Creative projects where surprises are welcome
-- Want controlled creativity with room for interpretation
-- Layering AI with human elements (vocals, instrumentals)
-- Willing to iterate for best results
-- Experimental work
-
-**When to avoid:**
-- Need exact specifications met
-- Commercial work with tight requirements
-- When consistency matters more than creativity
-- Time-constrained projects
-
-**Pro tip:** Embrace the instability. The random elements it adds might inspire directions you hadn't considered.
-
-**Unique features:**
-- **Add Vocals:** Layer vocals onto instrumental AI tracks
-- **Add Instrumentals:** Add instrumentation to vocal-only tracks
-- Best for hybrid human/AI workflows
-
-### v5 (September 2025)
-
-**Status:** The perfectionist
-
-**Characteristics:**
+- Most powerful and reliable generation Suno has shipped
 - Cleanest audio quality of any model
 - Most natural, genuinely human-sounding vocals
-- Sophisticated tonal shifts and emotional nuance
-- Less adventurous than earlier versions (plays it safe)
-- Insists on adding intro vocals even when told not to
-- Requires more iteration to get desired results
-- Most demanding to work with
+- Excellent prompt adherence — sophisticated tonal shifts and emotional nuance
+- Very polished output; plays it safe
+- Less adventurous than the wild tier
+- May still add intro vocals before lyrics start (use START_ON)
 
 **Personality:** The classical virtuoso who demands artistic control
 
@@ -155,14 +40,14 @@ Each Suno model has its own personality, strengths, and quirks. Choosing the rig
 - Indie with vocal focus
 - When audio fidelity is paramount
 - Client work requiring polish
+- Reliable flagship results for most projects
 
 **When to avoid:**
 - Heavy electronic music (doesn't need the polish)
 - Experimental genres (too conservative)
-- When you need fast iterations (it's slow to satisfy)
 - Genres where "perfect" sounds wrong (punk, lo-fi, garage)
 
-**Pro tip:** Be patient. v5 takes more attempts to nail your vision, but when it works, the quality is unmatched. Use START_ON parameter to skip unwanted intros.
+**Pro tip:** Be patient. v6 takes more attempts to nail your vision, but when it works, the quality is unmatched. Use START_ON to skip unwanted intro vocals.
 
 **Strengths by genre:**
 - **Acoustic/folk:** Exceptional (best choice)
@@ -171,96 +56,173 @@ Each Suno model has its own personality, strengths, and quirks. Choosing the rig
 - **Indie:** Excellent (natural vocals)
 - **Country:** Excellent (authentic sound)
 - **Jazz vocals:** Excellent (nuanced performance)
-- **Heavy genres:** Overkill (use v4.5 instead)
+- **Heavy genres:** Overkill (use v6-mini instead)
 - **Electronic:** Unnecessary (clarity doesn't enhance)
 
 **Known quirks:**
-- Adds intro vocals before lyrics start (use START_ON parameter)
+- Adds intro vocals before lyrics start (use START_ON)
 - Less willing to do unconventional things
 - Can be "too perfect" for raw genres
+
+### v6-wild (2026)
+
+**Status:** The wild card — successor to the experimental tier
+
+**Characteristics:**
+- Most adventurous model in the lineup
+- Absorbs the creative-middle-ground and chaos roles of the retired experimental models
+- Unpredictable and rough around the edges in an interesting way
+- Prone to adding random elements not requested
+- Can produce genuinely interesting "happy accidents"
+- Chaotic creativity when it works
+- Sometimes produces the most interesting results in batch
+
+**Personality:** The rebellious artist who improvises brilliantly off-script
+
+**When to use:**
+- Deliberately seeking unpredictability
+- Creative projects where surprises are welcome
+- Genre fusion and experimental work
+- Want controlled creativity with room for interpretation
+- Exploring creative accidents
+- Testing ideas that might benefit from chaos
+
+**When to avoid:**
+- Commercial work requiring consistency
+- Projects with specific requirements
+- Client work or deadlines
+- Need reliable results
+
+**Pro tip:** Embrace the instability. Generate many versions in parallel — some will be unusable garbage, but occasionally you'll get something genuinely special that couldn't be created with more controlled models. The random elements it adds might inspire directions you hadn't considered.
+
+**Strengths by genre:**
+- **Experimental/weird fusion:** Excellent (embraces the unusual)
+- **Genre fusion:** Excellent (creative mash-ups)
+- **Electronic:** Very good (creative variation)
+- **Rock/alternative:** Good (creative edge)
+- **Structured commercial genres:** Poor fit (inconsistency hurts)
+
+### v6-mini (2026)
+
+**Status:** The reliable workhorse — the free model every user gets
+
+**Characteristics:**
+- Excellent prompt following and adherence
+- Consistent, predictable results
+- Solid audio quality across genres
+- Smart genre mash-ups when requested
+- Can mangle lyrics unpredictably (requires batch generation)
+- Weaker, less pristine vocals than v6
+- Up to 8 minutes generation length
+- **The free tier's model** — available to all users; v6 and v6-wild are Pro/Premier only
+
+**Personality:** The professional session musician who delivers what you asked for
+
+**When to use:**
+- Drafts, tests, and quick idea validation on a budget
+- Commercial projects requiring consistency (without v6 budget)
+- Heavy genres (metal, rock, intense electronic)
+- Long-form compositions
+- Testing ideas quickly
+- When you need reliable results for free
+
+**When to avoid:**
+- When you need absolutely pristine vocals (consider v6)
+- Extremely soft, delicate genres (slight muffling)
+- When you want creative surprises
+
+**Pro tip:** Generate 3-5 versions in parallel. Some will have lyrical hiccups, but you'll usually get a few that nail exactly what you wanted.
+
+**Strengths by genre:**
+- **Heavy genres:** Excellent (metal, hard rock, aggressive electronic)
+- **Long compositions:** Excellent (8-minute capability)
+- **Electronic:** Very good (reliable synthesis)
+- **Rock/alternative:** Very good (good energy)
+- **Pop:** Good (solid but v6 is better)
+- **Acoustic:** Good (but v6 far superior for vocals)
 
 ## Model Selection Decision Tree
 
 ### Start Here: What's Your Priority?
 
 **Priority: Maximum audio quality and natural vocals**
-→ Use **v5** (if acoustic, pop, or vocal-focused)
-→ Accept slower iteration and intro vocal quirks
+→ Use **v6** (the flagship, especially for acoustic, pop, or vocal-focused work)
+→ Accept polish-heavy output and intro vocal quirks
 
 **Priority: Reliable, consistent results**
-→ Use **v4.5** (the workhorse)
-→ Generate 3-5 versions for lyric variance
+→ Use **v6** (top-tier reliability) or **v6-mini** (reliable and free/budget)
+→ Generate 3-5 versions with v6-mini for lyric variance
 
 **Priority: Creative surprises and experimentation**
-→ Use **v4.5+** (controlled creativity)
+→ Use **v6-wild** (the experimental tier)
 → Embrace random elements as inspiration
 
 **Priority: Intentional chaos and happy accidents**
-→ Use **v4** (the wild card)
+→ Use **v6-wild** (the wild card)
 → Generate many versions, keep the gems
 
 ### Genre-Based Selection
 
 **Acoustic, Folk, Singer-Songwriter:**
-- **First choice:** v5 (unmatched vocal quality)
-- **Alternative:** v4.5 (if v5 too demanding)
+- **First choice:** v6 (unmatched vocal quality)
+- **Alternative:** v6-mini (if v6 is too demanding or budget matters)
 
 **Electronic, EDM, Synthwave:**
-- **First choice:** v4.5 (reliable synthesis)
-- **Alternative:** v4.5+ (if creative variation wanted)
-- **Avoid:** v5 (overkill, clarity doesn't enhance)
+- **First choice:** v6-mini (reliable synthesis)
+- **Alternative:** v6 (if polish is wanted)
+- **Avoid overkill:** v6's clarity doesn't always enhance — but it works if vocals lead
 
 **Rock, Alternative, Heavy:**
-- **First choice:** v4.5 (handles intensity well)
-- **Alternative:** v4.5+ (if creative edge wanted)
-- **Consider:** v5 only if vocals are centerpiece
+- **First choice:** v6-mini (handles intensity well)
+- **Alternative:** v6-wild (if creative edge wanted)
+- **Consider:** v6 only if vocals are centerpiece
 
 **Pop:**
-- **First choice:** v5 (polished, radio-ready)
-- **Alternative:** v4.5 (reliable, slightly less perfect)
+- **First choice:** v6 (polished, radio-ready)
+- **Alternative:** v6-mini (reliable, slightly less perfect)
 
 **Hip-Hop, Trap:**
-- **First choice:** v4.5 (consistent beat/bass)
-- **Alternative:** v4.5+ (creative vocal processing)
+- **First choice:** v6-mini (consistent beat/bass) or **v6** (crisp vocal delivery)
+- **Alternative:** v6-wild (creative vocal processing)
 
 **Country:**
-- **First choice:** v5 (authentic vocal character)
-- **Alternative:** v4.5 (solid results)
+- **First choice:** v6 (authentic vocal character)
+- **Alternative:** v6-mini (solid results)
 
 **Experimental, Weird Fusion:**
-- **First choice:** v4.5+ (embraces unusual)
-- **Alternative:** v4 (for extreme unpredictability)
+- **First choice:** v6-wild (embraces unusual)
+- **Alternative:** v6-wild batches for extreme unpredictability
 
 **Jazz:**
-- **Instrumental:** v4.5 (reliable)
-- **Vocal jazz:** v5 (nuanced performance)
+- **Instrumental:** v6-mini (reliable)
+- **Vocal jazz:** v6 (nuanced performance)
 
 ### Workflow-Based Selection
 
 **Fast Iteration, Testing Ideas:**
-→ **v4.5** (predictable, quick to usable results)
+→ **v6-mini** (predictable, quick to usable results, free)
 
 **Professional Release:**
-→ **v5** (if acoustic/pop) or **v4.5** (if electronic/heavy)
+→ **v6** (if acoustic/pop) or **v6-mini** (if electronic/heavy and budget matters)
 
 **Creative Exploration:**
-→ **v4.5+** (balanced) or **v4** (extreme)
+→ **v6-wild** (balanced-to-extreme creative territory)
 
 **Commercial/Client Work:**
-→ **v5** (maximum quality) or **v4.5** (reliability)
+→ **v6** (maximum quality) or **v6-mini** (reliability)
 
 **Long-Form Compositions:**
-→ **v4.5** or **v4.5+** (8-minute capability)
+→ **v6-mini** or **v6** (8-minute capability)
 
 **Layering with Human Elements:**
-→ **v4.5+** (Add Vocals/Instrumentals features)
+→ Any model — Add Vocals/Add Instrumentals are platform features now, not model-exclusive (see Version-Specific Features below)
 
 ## Model-Specific Prompting Adjustments
 
-### For v5
+### For v6
 
 **Adjustments needed:**
-- Use START_ON parameter to skip intro vocals
+- Use START_ON to skip intro vocals
 - Be more patient with iterations
 - Simplify prompts slightly (it's conservative)
 - Focus on vocal descriptions (it excels here)
@@ -269,14 +231,38 @@ Each Suno model has its own personality, strengths, and quirks. Choosing the rig
 **Prompt emphasis:**
 - Detailed vocal persona (it can deliver)
 - Realism descriptors (it responds well)
-- Emotional nuance (it understands)
 
-### For v4.5
+**Advanced Mode (v6 defaults):**
+- Weirdness and Style Influence now default to **50%** (not the old 60%/55%)
+- Set the new **Variety** slider to 0/lowest to keep full manual control over the styles list
+- **Max Mode** is an on/off switch best for consistency on longer songs, covers, and voices — not raw quality
+
+**Styles-list length:**
+- 8-15 tags per styles list is the sweet spot; more than ~20 dilutes adherence
+- The FIRST tag carries the most weight — lead with your most specific genre
+- Match the list's mood to your lyrics' emotional tone
+
+### For v6-wild
+
+**Adjustments needed:**
+- Expect creative deviations (embrace them)
+- May add elements not requested
+- Works well with unusual genre combinations
+- Benefits from creative freedom in prompt
+- Generate many versions (10+) for chaotic runs
+
+**Prompt emphasis:**
+- Core vision, but allow flexibility
+- Unusual combinations (it thrives here)
+- Core genre and mood only when going fully wild
+- Let it surprise you
+
+### For v6-mini
 
 **Adjustments needed:**
 - Generate 3-5 versions for lyric variations
 - Can handle complex, detailed prompts
-- Reliable with MAX Mode for acoustic
+- Reliable with Max Mode (consistency switch) for acoustic and long-form
 - Works well with all parameter combinations
 
 **Prompt emphasis:**
@@ -284,54 +270,27 @@ Each Suno model has its own personality, strengths, and quirks. Choosing the rig
 - Genre specificity (it understands)
 - Meta tags (it respects them)
 
-### For v4.5+
-
-**Adjustments needed:**
-- Expect creative deviations (embrace them)
-- May add elements not requested
-- Works well with unusual genre combinations
-- Benefits from creative freedom in prompt
-
-**Prompt emphasis:**
-- Core vision, but allow flexibility
-- Unusual combinations (it thrives here)
-- Creative suggestions welcome
-
-### For v4
-
-**Adjustments needed:**
-- Lower expectations for adherence
-- Generate many versions (10+)
-- Simple, clear prompts (complex ones often ignored)
-- Embrace chaos
-
-**Prompt emphasis:**
-- Core genre and mood only
-- Don't over-specify (it won't follow anyway)
-- Let it surprise you
-
 ## Common Model Selection Mistakes
 
-**Mistake 1: Using v5 for everything**
-- v5's polish is wasted on heavy electronic or punk
-- Slower iteration hurts productivity
+**Mistake 1: Using v6 for everything**
+- v6's polish is wasted on heavy electronic or punk
 - "Perfect" can sound wrong for raw genres
 
-**Fix:** Use v4.5 as default, v5 only when vocals demand it
+**Fix:** Use v6-mini as budget default, v6 only when quality demands it
 
-**Mistake 2: Avoiding v4 entirely**
+**Mistake 2: Skipping v6-wild entirely**
 - Missing out on occasional brilliant accidents
-- Some creative directions only v4 discovers
+- Some creative directions only v6-wild discovers
 
-**Fix:** Use v4 for experimental batches alongside main model
+**Fix:** Use v6-wild for experimental batches alongside your main model
 
 **Mistake 3: Using same model for all genres**
 - Each model has genre sweet spots
-- Acoustic in v4.5 vs v5 is night and day
+- Acoustic in v6-mini vs v6 is night and day
 
 **Fix:** Match model to genre characteristics
 
-**Mistake 4: Not batch generating with v4.5**
+**Mistake 4: Not batch generating with v6-mini**
 - Lyric variance requires multiple generations
 - First generation rarely perfect
 
@@ -341,46 +300,43 @@ Each Suno model has its own personality, strengths, and quirks. Choosing the rig
 
 ### The Exploration Strategy
 
-1. **v4** - Generate 10 versions for creative chaos
+1. **v6-wild** - Generate 10 versions for creative chaos
 2. Review for interesting directions
-3. **v4.5** - Refine best direction with control
-4. **v5** - Final polish if vocals critical
+3. **v6-wild** - Refine best direction with creative control
+4. **v6** - Final polish if vocals critical
 
 ### The Efficient Strategy
 
-1. **v4.5** - Generate 5 versions
+1. **v6-mini** - Generate 5 versions
 2. Pick best 2
-3. **v5** - Polish winner if needed
+3. **v6** - Polish winner if needed
 
 ### The Creative Strategy
 
-1. **v4.5+** - Generate with creative freedom
+1. **v6-wild** - Generate with creative freedom
 2. Identify interesting elements
-3. **v4.5** - Controlled refinement
-4. **v5** - Final quality pass if appropriate
+3. **v6-wild** - Controlled refinement
+4. **v6** - Final quality pass if appropriate
 
 ## Version-Specific Features
 
-### v4 Introduced
-- Extend (continue existing generations)
-- Cover (reinterpret with different style)
-- Personas (consistent vocal characters)
+Platform features are available across the v6 family — they are no longer model-exclusive:
 
-### v4.5+ Introduced
-- Add Vocals (layer vocals onto instrumentals)
-- Add Instrumentals (add instruments to vocals)
+- **Extend** (continue existing generations)
+- **Cover** (reinterpret with different style)
+- **Personas** (consistent vocal characters)
+- **Add Vocals** (layer vocals onto instrumentals)
+- **Add Instrumentals** (add instruments to vocals)
+- **Extended Studio mode** (8+ minutes)
 
-### v5 Capabilities
-- Extended Studio mode (8+ minutes)
-- Superior vocal quality
-- Advanced tonal understanding
+Model choice affects output character, not feature access. Pick the model for its personality; the tools work everywhere.
 
 ## Future-Proofing
 
 **General advice:**
-- Default to latest stable (currently v4.5)
-- Use v5 when quality justifies extra effort
-- Keep v4 for experimental batches
+- Default to **v6** (current stable flagship)
+- Use **v6-mini** on the free tier or for budget drafts
+- Keep **v6-wild** for experimental batches
 - Expect continued evolution and new models
 
 **As new models release:**
@@ -393,15 +349,15 @@ Each Suno model has its own personality, strengths, and quirks. Choosing the rig
 
 | Need | Model Choice | Reason |
 |------|--------------|--------|
-| Best audio quality | v5 | Cleanest, most natural |
-| Reliable results | v4.5 | Predictable, consistent |
-| Creative freedom | v4.5+ | Balanced creativity |
-| Happy accidents | v4 | Unpredictable chaos |
-| Acoustic music | v5 → v4.5 | Vocal quality critical |
-| Electronic music | v4.5 → v4.5+ | v5 overkill |
-| Heavy genres | v4.5 | Handles intensity |
-| Pop vocals | v5 | Polished quality |
-| Fast iteration | v4.5 | Quick to results |
-| Experimental | v4.5+ → v4 | Creative territory |
+| Best audio quality | v6 | Cleanest, most natural |
+| Reliable results | v6 / v6-mini | Predictable, consistent |
+| Creative freedom | v6-wild | Balanced creativity |
+| Happy accidents | v6-wild | Unpredictable chaos |
+| Acoustic music | v6 → v6-mini | Vocal quality critical |
+| Electronic music | v6-mini → v6 | v6 polish often overkill |
+| Heavy genres | v6-mini | Handles intensity |
+| Pop vocals | v6 | Polished quality |
+| Fast iteration | v6-mini | Quick to results, free |
+| Experimental | v6-wild | Creative territory |
 
 Choose your model strategically based on genre, priority, and workflow. No single model is best for everything - mastery comes from knowing which tool fits which job.

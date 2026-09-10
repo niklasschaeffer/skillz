@@ -4,31 +4,26 @@ This example demonstrates professional prompting for electronic, EDM, and synthw
 
 ## Model Selection
 
-**Recommended:** v4.5 (reliable for electronic genres)
-**Alternative:** v4.5+ (more creative, willing to experiment)
+**Recommended:** v6 (top audio quality, excellent adherence — Pro/Premier)
+**Alternative:** v6-wild for creative variation (v6-mini as the free-tier option; reliable, consistent results)
 
 ## Parameters
 
-**MAX Mode:** NO (ineffective for electronic music, skip entirely)
-**Weirdness:** 60-70% (embrace creative territory for electronic)
-**Style Influence:** 50-60% (balanced control)
+**MAX Mode:** OFF (an on/off consistency switch, not a quality boost — electronic tracks don't need it)
+**Variety:** 0/lowest (retain full manual control over the styles list)
+**Weirdness:** 60-70% (embrace creative territory for electronic; defaults to 50% in v6)
 **Vocal Gender:** Male (or exclude vocals for instrumental)
 **Exclude Styles:** Acoustic, Acoustic Guitar, Acoustic Drums, Organic Instruments
 
-## Prompt Style (Structured Format)
+## Prompt Style (Single Styles List)
 
-**Character count: 993 characters** ✓
+**Character count: 999 characters** ✓ (verified via count-prompt.py)
 
 ```
-genre: "dark synthwave EDM, cyberpunk aesthetic, 1980s electronic with modern production, darksynth intensity, driving bassline, build-drop structure"
-vocal: "male baritone, autotune processing, electronic vocal treatment, robotic character, vocode on chorus, sparse vocal, instrumental focus"
-instrumentation: "FM synthesis bass with evolving modulation, wavetable lead with LFO movement, analog pads with slow attack, arpeggiated sequences, electronic drums, punchy kick, crisp hi-hats, TR-808 sub bass, sidechain compression, no acoustic elements"
-production: "wall of sound, dense layering, sidechain compression, wide stereo, low-pass filter sweeps, controlled reverb decay, ping-pong delay, modern mastering, punchy dynamics, professional EDM polish"
-synthesis: "FM and wavetable bass design, non-sawtooth character, rounded harmonic profile, evolving modulation, LFO-driven movement, dynamic harmonic motion, spectral morphing, resonant bandpass filters, phase-coherent low end, controlled high harmonics, smooth top end, clean transients"
-mood: "dark, mysterious atmosphere, intense energy, explosive drops, futuristic cyberpunk, nocturnal urban, aggressive yet controlled, epic, cinematic"
+dark synthwave EDM, cyberpunk aesthetic, 1980s electronic with modern production, darksynth intensity, driving bassline, build-drop structure, male baritone, autotune processing, electronic vocal treatment, robotic character, vocode on chorus, sparse vocal, instrumental focus, FM synthesis bass, wavetable lead with LFO movement, analog pads with slow attack, arpeggiated sequences, electronic drums, punchy kick, crisp hi-hats, TR-808 sub bass, no acoustic elements, wall of sound, dense layering, wide stereo, low-pass filter sweeps, controlled reverb decay, ping-pong delay, modern mastering, punchy dynamics, professional EDM polish, FM and wavetable bass design, non-sawtooth character, rounded harmonic profile, evolving modulation, LFO-driven movement, dynamic harmonic motion, spectral morphing, resonant bandpass filters, phase-coherent low end, controlled high harmonics, smooth top end, clean transients, mysterious atmosphere, explosive drops, aggressive yet controlled, epic, cinematic
 ```
 
-**Note:** NO blank lines between sections! Copy exactly as shown above.
+**Note:** One comma-separated list: genre tags first, then vocal, instrumentation, production, synthesis detail, and mood last — order carries the signal, and the FIRST tag carries the most weight. No labels, no quotes, no colons. Copy exactly as shown above.
 
 ## Lyrics with Meta Tags
 
@@ -164,7 +159,7 @@ This creates the tension-and-release structure essential to EDM.
 Electronic vocals need specific processing:
 
 ```
-vocal: "male baritone with autotune processing, modern electronic vocal treatment, robotic character, vocode effect on chorus, sparse vocal presence"
+male baritone with autotune processing, modern electronic vocal treatment, robotic character, vocode effect on chorus, sparse vocal presence
 ```
 
 **Key elements:**
@@ -208,38 +203,30 @@ When properly executed, this prompt should produce:
 
 ### For Instrumental-Only Version
 
-Remove all vocal references and add:
+Replace the vocal tags with instrumental layering and melodic lead synths (no vocal elements) in your styles list, and add:
 ```
 Exclude Styles: Vocals, Singing, Melodic Vocals, Any Vocals
-
-instrumentation: "focus on instrumental layering and melodic lead synths, no vocal elements"
 ```
 
 ### For Lighter, More Uplifting EDM
 
-Change mood section:
+Replace the trailing mood and genre tags with:
 ```
-mood: "euphoric and uplifting, summer festival energy, positive vibes, bright and energetic, celebratory atmosphere"
-
-genre: "progressive house, uplifting EDM, festival anthem"
+progressive house, uplifting EDM, festival anthem, euphoric and uplifting, summer festival energy, positive vibes, bright and energetic, celebratory atmosphere
 ```
 
 ### For More Aggressive Sound
 
-Add to production:
+Add these tags before the mood terms (genre tags sit near the front of the list):
 ```
-production: "heavy distortion on leads, aggressive compression, industrial edge, harsh transients, raw energy"
-
-genre: "industrial techno, hard techno, aggressive electronic"
+industrial techno, hard techno, aggressive electronic, heavy distortion on leads, aggressive compression, industrial edge, harsh transients, raw energy
 ```
 
 ### For Retro 80s Purity
 
-Adjust synthesis:
+Swap the modern production and synthesis tags for:
 ```
-synthesis: "authentic 1980s synthesis, vintage Roland and Moog character, analog imperfections, period-correct production"
-
-production: "1980s mixing aesthetic, gated reverb, vintage mastering, less modern polish"
+authentic 1980s synthesis, vintage Roland and Moog character, analog imperfections, period-correct production, 1980s mixing aesthetic, gated reverb, vintage mastering, less modern polish
 ```
 
 ## Advanced Techniques
@@ -248,21 +235,21 @@ production: "1980s mixing aesthetic, gated reverb, vintage mastering, less moder
 
 For precise rhythmic control:
 ```
-production: "sidechain compression timed to kick drum, creating rhythmic pumping effect on bass and pads, four-on-the-floor groove"
+sidechain compression timed to kick drum, creating rhythmic pumping effect on bass and pads, four-on-the-floor groove
 ```
 
 ### Filter Automation
 
 For dynamic movement:
 ```
-production: "low-pass filter sweeps during build sections, opening from dark to bright, resonant bandpass movement creating tension, filter automation following melodic contour"
+low-pass filter sweeps during build sections, opening from dark to bright, resonant bandpass movement creating tension, filter automation following melodic contour
 ```
 
 ### Stereo Width Control
 
 For spatial precision:
 ```
-production: "bass and kick centered in mono, lead synths wide in stereo, pads extremely wide creating space, hi-hats panned dynamically, stereo separation by frequency range"
+bass and kick centered in mono, lead synths wide in stereo, pads extremely wide creating space, hi-hats panned dynamically, stereo separation by frequency range
 ```
 
 This example demonstrates complete application of advanced Suno prompting techniques for professional electronic music generation, focusing on synthesis control, anti-generic strategies, and proper EDM production architecture.

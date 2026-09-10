@@ -4,38 +4,30 @@ This example demonstrates professional prompting for acoustic, folk, and singer-
 
 ## Model Selection
 
-**Recommended:** v5 (cleanest audio, most natural vocals)
-**Alternative:** v4.5 (if v5 adds unwanted intro vocals)
+**Recommended:** v6 (most powerful and reliable generation, natural vocals — Pro/Premier)
+**Alternative:** v6-mini (the FREE model for everyone; solid quality, though vocals are less pristine than v6)
 
 ## Parameters
 
-**MAX Mode:** YES (essential for acoustic music)
-**Weirdness:** 30-40% (authentic but not too experimental)
-**Style Influence:** 60-70% (moderate to strong)
-**Vocal Gender:** Female
+**MAX Mode:** ON (now a consistency switch for longer songs and covers, not a raw-quality boost — still worth enabling for acoustic intimacy)
+**Variety:** 0/lowest (retain full manual control over the styles list)
+**Weirdness:** 30-40% (authentic but not too experimental; defaults to 50% in v6)
+**Style Influence:** 60-70% (moderate to strong; defaults to 50% in v6)
 **Exclude Styles:** Pop, Electronic, Modern Production, Autotune
 
-## Prompt Style (Structured Format)
+## Prompt Style (Single Styles List)
 
-**Character count: 1589 characters** ⚠️ EXCEEDS LIMIT - See trimmed version below
+**Character count: 882 characters** ✓ (verified via count-prompt.py)
 
-```
 [Is_MAX_MODE: MAX](MAX)
 [QUALITY: MAX](MAX)
 [REALISM: MAX](MAX)
 [REAL_INSTRUMENTS: MAX](MAX)
 [START_ON: TRUE]
 [START_ON: "Stars are fading in the morning light"]
-genre: "indie folk rock, 2020s bedroom pop, intimate singer-songwriter, melancholic acoustic"
-vocal: "soft female alto, whisper-to-belt, gentle vibrato, slight nasal quality, breathy, emotional vulnerability"
-instrumentation: "fingerpicked steel-string acoustic, warm upright bass, sparse piano, light pads, minimal brushed percussion"
-recording: "one person one guitar core, bedroom acoustics, close mic, proximity effect, room tone, natural dynamics, one-take feel"
-production: "lo-fi intimacy, tape warmth, close-miked vocals with breath, narrow stereo, natural short reverb, dry mix, raw texture"
-realism: "small room, close mic, proximity effect, single-mic capture, micro-rubato, audible breaths, mouth noise, pick noise, fret squeak, finger movement, tape saturation, analog warmth, wow and flutter, limited stereo, short reverb, noise floor, pitch drift"
-mood: "melancholic, nostalgic, late-night introspection, vulnerable, bittersweet longing, quiet sadness, intimate confession"
-```
+indie folk rock, 2020s bedroom pop, intimate singer-songwriter, melancholic acoustic, soft female alto, whisper-to-belt, gentle vibrato, slight nasal quality, breathy, emotional vulnerability, fingerpicked steel-string acoustic, warm upright bass, sparse piano, light pads, minimal brushed percussion, lo-fi intimacy, tape warmth, close-miked vocals with breath, narrow stereo, natural short reverb, dry mix, raw texture, one person one guitar core, bedroom acoustics, close mic, proximity effect, room tone, natural dynamics, one-take feel, small room, single-mic capture, micro-rubato, audible breaths, mouth noise, pick noise, fret squeak, finger movement, tape saturation, analog warmth, wow and flutter, limited stereo, short reverb, noise floor, pitch drift, melancholic, nostalgic, late-night introspection, vulnerable, bittersweet longing, quiet sadness, intimate confession
 
-**Note:** This example is intentionally comprehensive to show all realism descriptors. The actual character count is **991 characters** (fits within 1000 limit). NO blank lines between sections!
+**Note:** One comma-separated list: genre tags first, then vocal, instrumentation, production, recording/realism detail, and mood last — order carries the signal, and the FIRST tag carries the most weight. The 8-15 tag sweet spot applies to short lists; this example is intentionally tag-rich to show all realism descriptors. 882 characters, verified with utils/count-prompt.py.
 
 ## Lyrics with Meta Tags
 
@@ -102,9 +94,9 @@ Burned out just the same
 
 1. **MAX Mode activated** - Essential for acoustic music to achieve professional quality
 2. **Extensive realism descriptors** - Comprehensive stack creates authentic acoustic sound
-3. **Clear persona** - "Soft female alto, intimate whisper-to-belt" with specific characteristics
+3. **Clear persona** - Soft female alto, intimate whisper-to-belt with specific characteristics
 4. **Proper exclusions** - Removes pop, electronic, modern production that would pollute the sound
-5. **Structured formatting** - Colon-and-quotes with periods separating major concepts
+5. **Single-list prompt** - Genre tags lead, mood terms close the list; ordering carries the signal
 6. **Meta tags in lyrics** - Granular control over each section's production
 7. **START_ON parameter** - Skips unwanted intro, begins immediately with lyrics
 8. **Syllable consistency** - Lines maintain 8-10 syllables for natural phrasing
@@ -162,7 +154,7 @@ When properly executed, this prompt should produce:
 
 ## Common Issues and Fixes
 
-**Issue:** V5 adds intro vocals before lyrics start
+**Issue:** v6 adds intro vocals before lyrics start
 **Fix:** Use START_ON parameter (already included)
 
 **Issue:** Vocals sound too polished/auto-tuned

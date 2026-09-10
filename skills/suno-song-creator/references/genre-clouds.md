@@ -181,19 +181,19 @@ Tell Suno exactly what you do not want. This carves out sonic space by removing 
 
 Old-school hip hop without trap:
 ```
-genre: "90s boom bap hip hop, East Coast style"
+90s boom bap hip hop, East Coast style
 Exclude Styles: Trap, Modern Production, Autotune, 808 Bass
 ```
 
 Pure classical without pop:
 ```
-genre: "baroque chamber music, historical performance practice"
+baroque chamber music, historical performance practice
 Exclude Styles: Pop, Modern, Electronic, Cinematic
 ```
 
 Raw rock without pop:
 ```
-genre: "garage rock, punk aesthetic, raw energy"
+garage rock, punk aesthetic, raw energy
 Exclude Styles: Pop, Polished Production, Arena Rock
 ```
 
@@ -231,12 +231,12 @@ Emphasize elements that naturally push away from what you're trying to avoid, wi
 
 Want to avoid pop without naming it:
 ```
-production: "raw and unpolished, tape hiss, room noise, imperfect timing, lo-fi aesthetic, narrow stereo image, dry mix"
+raw and unpolished, tape hiss, room noise, imperfect timing, lo-fi aesthetic, narrow stereo image, dry mix
 ```
 
 Want to avoid electronic in rock:
 ```
-instrumentation: "all analog instruments, tube amps, acoustic drums recorded live, natural room sound, no synthesizers, vintage recording techniques"
+all analog instruments, tube amps, acoustic drums recorded live, natural room sound, no synthesizers, vintage recording techniques
 ```
 
 ## Advanced Genre Control Techniques

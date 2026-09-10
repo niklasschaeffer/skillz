@@ -387,24 +387,26 @@ Generate a comprehensive markdown research report with the following sections:
 
 ---
 
-## Recommendations for Suno Prompt
+### Styles List (Single Comma-Separated Line)
 
-### Genre Descriptors
-Based on research, recommend:
+Based on research, assemble ONE comma-separated styles list (no labels, no colons, no quotes) in this positional order: **genre tags first → vocal → instrumentation → production → mood last**. The order carries the signal — there are no category labels anymore.
+
 ```
-genre: "[primary genre], [secondary genre], [tertiary genre], [artist] x [similar artist] sensibility"
+[primary genre], [secondary genre], [tertiary genre], [era/context tag], [artist] x [similar artist] sensibility, [vocal descriptors from the persona framework], [instrumentation], [production style], [sonic characteristics], [recording approach], [mood adjectives]
 ```
 
-**Rationale:** [Explain why these genres were chosen based on research]
+**Tag-count guidance:** Aim for 8-15 tags in the list; more than ~20 dilutes the prompt. The FIRST tag carries the most weight — put the most specific primary genre first. Match the list's mood to the lyrics' emotional tone.
+
+**Rationale:** [Explain why these genres, vocal traits, and production choices were chosen based on research]
 
 **Example:**
 ```
-genre: "bubblegum pop, synth-pop, disco-influenced pop, 2025 modern pop production, Sabrina Carpenter x Jack Antonoff style"
+bubblegum pop, synth-pop, disco-influenced pop, 2020s modern pop production, Sabrina Carpenter x Jack Antonoff style, bright female pop vocals, playful delivery, sarcastic tone, sweet voice with attitude, conversational phrasing, confident belt, synth bass, disco-inspired drums, bright synth pads, funky guitar licks, punchy kick, tight hi-hats, polished modern pop, wide stereo mix, punchy drums, layered vocal harmonies, clean production, radio-ready polish, upbeat, flirty, energetic
 ```
 
-### Vocal Persona (4-layer framework)
+### Vocal Entries (4-layer framework)
 
-Construct vocal persona using four layers:
+Use these four layers to construct the vocal portion of the styles list (they become consecutive comma-separated entries, placed after the genre tags):
 
 1. **Demographics/Timbre:**
    - [Gender, vocal range from research]
@@ -423,10 +425,12 @@ Construct vocal persona using four layers:
    - [Artist name] style" (if well-known artist)
    - "[Similar artist] influence" (if less well-known)
 
-**Example:**
+**Example (these entries slot directly into the styles list):**
 ```
-vocal: "bright female pop vocals, playful delivery, sarcastic tone, sweet voice with attitude, conversational phrasing, confident belt, Sabrina Carpenter style"
+bright female pop vocals, playful delivery, sarcastic tone, sweet voice with attitude, conversational phrasing, confident belt, Sabrina Carpenter style
 ```
+
+**Note:** Lyrical guidance below is separate — it informs the lyrics, NOT the Suno styles field. Do not fold syllable targets, rhyme schemes, or structure templates into the styles list.
 
 ### Lyrical Guidance
 
@@ -450,21 +454,16 @@ Lyrical Guidance:
 - Specificity: High - use concrete details (brand names, specific objects, real places)
 ```
 
-### Production Notes
-
-Based on production research:
+Based on production research, derive these list entries (placed in the styles list after the vocal entries, before the trailing mood adjectives):
 
 - **Instrumentation:** [Instruments noted in research or typical for genre]
 - **Production style:** [Lo-fi/polished, intimate/expansive, bedroom/studio]
 - **Sonic characteristics:** [Reverb, stereo width, compression, notable effects]
 - **Recording approach:** [Close-mic, room tone, live vs. layered]
 
-**Example:**
+**Example (these entries slot directly into the styles list):**
 ```
-Production Notes:
-- Instrumentation: "synth bass, disco-inspired drums, bright synth pads, funky guitar licks, punchy kick, tight hi-hats"
-- Production style: "polished modern pop, wide stereo mix, punchy drums, layered vocal harmonies, clean production, radio-ready polish"
-- Sonic characteristics: "upbeat energy, bright mix, Jack Antonoff style production"
+synth bass, disco-inspired drums, bright synth pads, funky guitar licks, punchy kick, tight hi-hats, polished modern pop, wide stereo mix, layered vocal harmonies, clean production, radio-ready polish
 ```
 
 ---

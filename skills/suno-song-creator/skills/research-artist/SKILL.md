@@ -152,30 +152,19 @@ Receive a structured markdown report with:
 - [what changes song to song]
 - [stylistic range]
 
-## Recommendations for Suno Prompt
+## Recommended Styles List (Single Comma-Separated Line)
 
-**Genre Section:**
 ```
-genre: "[specific genre descriptors from research]"
-```
-
-**Vocal Section:**
-```
-vocal: "[delivery style, range, characteristics from research]"
+[genre tags from research], [vocal descriptors], [instrumentation], [production style], [recording approach], [mood adjectives]
 ```
 
-**Lyrical Guidance:**
+One comma-separated line, no labels/colons/quotes. Positional order: genre first → vocal → instrumentation → production → mood last. Aim for 8-15 tags; the FIRST tag (most specific genre) carries the most weight. Match the list's mood to the lyrics' emotional tone.
+
+**Lyrical Guidance** (separate — informs lyrics, NOT the Suno styles field):
 - Syllable targets: [X-Y verses, X-Y chorus]
 - Rhyme scheme: [recommended pattern]
 - Metaphor approach: [concrete/abstract balance]
 - Tone: [recommended emotional register]
-
-**Production Notes:**
-```
-instrumentation: "[from research]"
-production: "[from research]"
-recording: "[realism descriptors if applicable]"
-```
 
 ## Research Limitations
 - [What data was unavailable]
@@ -374,7 +363,7 @@ If researching specific song that can't be located:
 
 **After research:**
 - Save report if needed for later reference
-- Use findings to inform Suno prompt sections
+- Use findings to inform the Suno styles list
 - Adapt patterns to your song's unique needs
 - Don't copy verbatim—use as inspiration
 

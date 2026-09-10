@@ -17,9 +17,9 @@ Evaluate this song prompt and lyrics for professional production quality.
 - **Mood:** {mood_extracted_from_prompt}
 - **Vocal Style:** {vocal_style_extracted_from_prompt}
 
-## Structured Prompt
+## Styles List
 
-{prompt_text_no_blank_lines}
+{styles_list_one_comma_separated_line}
 
 ## Lyrics
 
@@ -84,13 +84,7 @@ Evaluate this song prompt and lyrics for professional production quality.
 - **Mood:** playful, sarcastic
 - **Vocal Style:** female pop vocals, playful delivery
 
-## Structured Prompt
-
-genre: "bubblegum pop, synth-pop, disco-influenced pop"
-vocal: "bright female pop vocals, playful delivery, sarcastic tone"
-instrumentation: "synth bass, disco-inspired drums, bright synth pads"
-production: "polished modern pop, wide stereo mix, punchy drums"
-mood: "playful, sarcastic, witty, upbeat"
+bubblegum pop, synth-pop, disco-influenced pop, bright female pop vocals, playful delivery, sarcastic tone, synth bass, disco-inspired drums, bright synth pads, polished modern pop, wide stereo mix, punchy drums, playful, sarcastic, witty, upbeat
 
 ## Lyrics
 
@@ -150,37 +144,44 @@ Rate this material against professional music production standards:
 
 ### Extract Genre
 
-From prompt section `genre: "..."`:
-- Take first 1-2 primary genres
-- Example: `genre: "bubblegum pop, synth-pop, disco-influenced pop"` → "bubblegum pop"
-- Example: `genre: "indie folk, Appalachian influences, singer-songwriter"` → "indie folk"
+From the styles list (one comma-separated line):
+- Take the first 1-2 entries (genre tags lead the list)
+- Example: `bubblegum pop, synth-pop, disco-influenced pop, ..., playful, sarcastic, witty, upbeat` → "bubblegum pop"
+- Example: `indie folk, Appalachian influences, confessional singer-songwriter, ...` → "indie folk"
 
 ### Extract Mood
 
-From prompt section `mood: "..."`:
-- Take first 1-2 mood descriptors
-- Example: `mood: "playful, sarcastic, witty, upbeat"` → "playful, sarcastic"
-- Example: `mood: "melancholic, haunting, intimate"` → "melancholic, intimate"
+From the styles list:
+- Take the first 1-2 of the trailing mood adjectives (mood entries come LAST in the list)
+- Example: `..., polished modern pop, punchy drums, playful, sarcastic, witty, upbeat` → "playful, sarcastic"
+- Example: `..., close-miked vocals, narrow stereo, melancholic, nostalgic, intimate` → "melancholic, nostalgic"
 
 ### Extract Vocal Style
 
-From prompt section `vocal: "..."`:
-- Take gender and primary style
-- Example: `vocal: "bright female pop vocals, playful delivery"` → "female pop vocals"
-- Example: `vocal: "soft female alto, whisper-to-belt, breathy"` → "female alto, breathy"
+From the styles list:
+- Take the vocal descriptors (vocal entries follow the leading genre tags; pick gender plus primary delivery terms)
+- Example: `bubblegum pop, ..., bright female pop vocals, playful delivery, sarcastic tone, ...` → "female pop vocals, playful delivery"
+- Example: `indie folk, ..., soft female alto, intimate whisper-to-belt, breathy, ...` → "female alto, whisper-to-belt"
+
+### Styles List Quality (Quick Check)
+
+Before extraction, sanity-check the styles list itself:
+- **Length:** the sweet spot is 8-15 tags; more than ~20 tags dilutes the prompt (flag as SUGGESTED if over 20)
+- **Order:** the FIRST tag carries the most weight — it should be the most specific genre; flag generic-first lists
+- **Mood match:** the list's trailing mood adjectives should match the lyrics' emotional tone (flag mismatch)
+- **Musical tags only:** every entry must be a musical descriptor (genre, mood adjective, vocal/instrument/production term). Flag narrative/thematic entries — story concepts, character references, plot/setting content, anything describing what the song is ABOUT — as CRITICAL (that content belongs in lyrics, not the styles field)
 
 ### Extract Prompt Text
 
-From prompt sections:
-- Include: `genre:`, `vocal:`, `instrumentation:`, `production:`, `mood:`
-- Optional: `recording:`, `realism:`, `synthesis:`
+From the styles list:
+- Include: the entire single comma-separated styles list
 - Exclude: MAX Mode parameters like `[Is_MAX_MODE: MAX](MAX)`
-- Ensure: NO blank lines between sections
-- Format: Exactly as it appears in structured section
+- Exclude: lyrics
+- Format: Exactly as it appears in the prompt, one line, no labels or quotes
 
 ### Extract Lyrics
 
-From lyrics section:
+From the lyrics block:
 - Include: All meta tags `[Section | descriptor | descriptor]`
 - Include: All lyric lines
 - Include: `///*****///` separator if present
@@ -194,13 +195,11 @@ From lyrics section:
 ---
 title: "Fixer-Upper"
 project: "Pop Songs I Love"
-model: "v5"
-genre: "bubblegum pop, synth-pop"
+model: "v6"
+styles: "bubblegum pop, synth-pop"
 ---
 
-Genre: "bubblegum pop, synth-pop, disco-influenced pop"
-Vocal: "bright female pop vocals, playful delivery, sarcastic tone"
-Mood: "playful, sarcastic, witty, upbeat"
+Styles: bubblegum pop, synth-pop, disco-influenced pop, bright female pop vocals, playful delivery, sarcastic tone, synth bass, disco-inspired drums, bright synth pads, polished modern pop, wide stereo mix, punchy drums, playful, sarcastic, witty, upbeat
 
 [Verse 1 | playful | bright production]
 You showed up late with pizza stains
@@ -217,13 +216,9 @@ Evaluate this song prompt and lyrics for professional production quality.
 - **Mood:** playful, sarcastic
 - **Vocal Style:** female pop vocals, playful delivery
 
-## Structured Prompt
+## Styles List
 
-genre: "bubblegum pop, synth-pop, disco-influenced pop, 2025 modern pop production"
-vocal: "bright female pop vocals, playful delivery, sarcastic tone, sweet voice with attitude"
-instrumentation: "synth bass, disco-inspired drums, bright synth pads"
-production: "polished modern pop, wide stereo mix, punchy drums"
-mood: "playful, sarcastic, witty, upbeat"
+bubblegum pop, synth-pop, disco-influenced pop, bright female pop vocals, playful delivery, sarcastic tone, sweet voice with attitude, synth bass, disco-inspired drums, bright synth pads, polished modern pop, wide stereo mix, punchy drums, playful, sarcastic, witty, upbeat
 
 ## Lyrics
 
@@ -247,20 +242,18 @@ Rate this material against professional music production standards:
 
 **When called from standalone `/review-song`:**
 - Parse file or user-provided text
-- Extract genre, mood, vocals from prompt sections
+- Extract genre, mood, vocals from the single comma-separated styles list
 - Sanitize and pass to quality-reviewer
 
 **Character Count Handling:**
 - Do NOT include character count in review request
 - Quality-reviewer focuses on CONTENT quality
-- Character verification already done in Step 7 (Verify)
 - Only flag if character count EXCEEDS limit (critical issue)
 
 ## Quality-Reviewer Tool Access
 
 The quality-reviewer sub-agent has access to:
 - **Read tool:** Can access reference materials in `references/` directory
-- **Grep tool:** Can search reference materials for patterns
 
 The quality-reviewer does NOT have:
 - Write tool (cannot modify content)

@@ -15,9 +15,7 @@ LLMs (like Claude) think in tokens, not characters, which makes it difficult to 
 **Usage:**
 ```bash
 # Count from command line argument
-node count-prompt.js 'genre: "indie folk"
-vocal: "soft female alto"
-mood: "melancholic"'
+node count-prompt.js 'indie folk, soft female alto, fingerpicked acoustic guitar, melancholic'
 
 # Count from file
 cat prompt.txt | node count-prompt.js
@@ -33,9 +31,7 @@ pbpaste | node count-prompt.js
 **Usage:**
 ```bash
 # Count from command line argument
-python count-prompt.py 'genre: "indie folk"
-vocal: "soft female alto"
-mood: "melancholic"'
+python count-prompt.py 'indie folk, soft female alto, fingerpicked acoustic guitar, melancholic'
 
 # Count from file
 cat prompt.txt | python count-prompt.py
@@ -46,15 +42,13 @@ pbpaste | python count-prompt.py
 
 ## What Gets Counted
 
-The tools count **only the structured prompt sections** that go into Suno's "Style of Music" field:
-- `genre: "..."`
-- `vocal: "..."`
-- `instrumentation: "..."`
-- `production: "..."`
-- `recording: "..."` (if applicable)
-- `realism: "..."` (if applicable)
-- `synthesis: "..."` (if applicable)
-- `mood: "..."`
+The tools count **the full styles list** that goes into Suno's "Style of Music" field. The styles field is now a **single comma-separated list** (no `genre:`/`vocal:` labels, quotes, or colons — the old multi-line categorized format is retired):
+
+```
+indie folk rock, 2020s bedroom pop, confessional singer-songwriter, soft female alto, intimate whisper-to-belt, gentle vibrato, slight nasal quality, fingerpicked acoustic guitar, warm upright bass, sparse piano, light ambient pads, lo-fi intimacy, tape warmth, close-miked vocals, narrow stereo, natural room reverb, melancholic, nostalgic, late-night introspection
+```
+
+The entire list (all tags, in their priority order: genre tags → vocal → instrumentation → production → mood) is counted as one unit against the 1000 character limit.
 
 **Note:** MAX Mode parameters like `[Is_MAX_MODE: MAX](MAX)` may or may not count toward the limit depending on Suno's implementation. Test with and without them to verify.
 
@@ -65,10 +59,10 @@ The tools count **only the structured prompt sections** that go into Suno's "Sty
   Suno Prompt Character Count
 ==================================================
 
-Total Characters: 746/1000
-Sections (lines): 5
-Remaining: 254 characters
-Usage: 74.6%
+Total Characters: 366/1000
+Sections (lines): 1
+Remaining: 634 characters
+Usage: 36.6%
 
 Status: ✓ VALID
 
@@ -88,7 +82,7 @@ If your prompt exceeds 1000 characters, the tool will suggest:
 When using the Suno Song Creator skill, you can:
 
 1. Generate your prompt
-2. Copy just the structured prompt sections (genre through mood)
+2. Copy the styles list (the single comma-separated line)
 3. Run through this counter to verify
 4. Adjust as needed before using in Suno
 
